@@ -1,0 +1,44 @@
+/* Sitio real: página, barra fija, menú móvil y transiciones entre páginas. */
+html,body{margin:0;background:#FFFFFF}
+.pm picture{display:contents}
+#nav{position:fixed}
+.saltar{position:absolute;left:-9999px;top:8px;z-index:60;background:#1D1C1A;color:#fff;padding:10px 14px;font:400 11px/1 var(--pm-sans);letter-spacing:.08em;text-transform:uppercase}
+.saltar:focus{left:8px}
+.con-barra{padding-top:clamp(120px,14cqw,180px)}
+.capa{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;padding:16px 20px}
+.capa[hidden]{display:none}
+.capa .tope{display:flex;justify-content:space-between;align-items:center}
+.capa ul{list-style:none;margin:72px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.capa ul a{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.capa .peq{margin-top:auto}
+.capa button{font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0}
+.capa .marca svg{height:26px}
+.boton[aria-disabled]{opacity:.5;cursor:default}
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:280ms}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Índice de proyectos */
+.filtro{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0 0 40px;padding:0}
+.filtro button{font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:none;border:0;padding:4px 0;color:inherit;cursor:pointer;opacity:.62}
+.filtro button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.indice{row-gap:72px;align-items:start}
+.indice .tarjeta{grid-column:span var(--s,6);margin-top:var(--d,0)}
+.indice .tarjeta[hidden]{display:none}
+.tarjeta .pie{grid-template-columns:auto 1fr auto}
+.tarjeta h3{font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.tarjeta .estado{font-family:var(--pm-sans);color:inherit;opacity:.62}
+
+/* Estudio y contacto */
+.texto-corrido p{font-size:13px;line-height:1.6;max-width:36em}
+.texto-corrido p+p{margin-top:1em}
+.lista-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--pm-medianil);margin:0}
+.lista-datos>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--pm-guia)}
+.lista-datos dt{color:var(--pm-mina-texto);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.lista-datos dd{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.titulo-pag{font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-bottom:40px}
+@container sitio (max-width:639px){
+  .indice{row-gap:48px}.indice .tarjeta{grid-column:1/-1;margin-top:0}
+  .lista-datos{grid-template-columns:1fr}
+}

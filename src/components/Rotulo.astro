@@ -1,0 +1,8 @@
+---
+// Rótulo sobre la foto: número, nombre, estado y tipo, y el enlace a la ficha.
+const { n, nombre, tipo, estado, href, ver = 'Ver el proyecto' } = Astro.props;
+---
+<div class="sobre-foto">
+  <a href={href}><span class="dato">{n}</span><span>{nombre}{estado === 'En obra' && <span class="estado">En obra</span>}</span><span class="tenue">{tipo}</span></a>
+  <a href={href} tabindex="-1" aria-hidden="true">{ver}</a>
+</div>

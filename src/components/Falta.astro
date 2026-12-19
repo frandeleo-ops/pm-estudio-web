@@ -1,0 +1,5 @@
+---
+// Hueco de contenido: se ve en la página hasta que el estudio pase el dato.
+const { t = '' } = Astro.props;
+---
+<span class="falta">[FALTA{t ? `: ${t}` : ''}]</span>

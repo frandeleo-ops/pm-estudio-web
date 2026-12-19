@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+const { activo = '', sinMarca = false } = Astro.props;
+const links = [
+  ['Proyectos', '/proyectos/'],
+  ['Estudio', '/estudio/'],
+  ['Servicios', '/estudio/#servicios'],
+  ['Contacto', '/contacto/'],
+];
+---
+<header class:list={['nav', { 'sin-marca': sinMarca }]} id="nav">
+  <a class="marca" href="/" aria-label="pm estudio, inicio"><Logo variante="marca" /></a>
+  <nav aria-label="Principal"><ul>
+    {links.map(([t, h]) => <li><a href={h} aria-current={t === activo ? 'page' : undefined}>{t}</a></li>)}
+  </ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="capa">Menú</button>
+</header>
+<div class="capa pm noche" id="capa" hidden>
+  <div class="tope"><span class="marca"><Logo variante="marca" /></span><button type="button" id="cerrar">Cerrar</button></div>
+  <ul>{links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+  <p class="peq sec">Avellaneda 2772, Mar del Plata</p>
+</div>

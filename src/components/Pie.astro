@@ -1,0 +1,17 @@
+---
+import Logo from './Logo.astro';
+import Falta from './Falta.astro';
+import { SITIO } from '../lib/sitio';
+---
+<footer class="piepag"><div class="cols peq">
+  <div><a href="/" aria-label="pm estudio, inicio"><Logo class="logo-pie" /></a></div>
+  <div><span>{SITIO.direccion}</span><span class="sec">{SITIO.ciudad}</span></div>
+  <div>
+    {SITIO.whatsapp ? <a href={`https://wa.me/${SITIO.whatsapp}`}>WhatsApp</a> : <Falta t="WhatsApp" />}
+    {SITIO.mail ? <a href={`mailto:${SITIO.mail}`}>{SITIO.mail}</a> : <Falta t="mail" />}
+  </div>
+  <div><a class="subrayar" href={`https://www.instagram.com/${SITIO.instagram}/`} style="align-self:start" rel="noopener">Instagram</a><span class="sec">@{SITIO.instagram}</span></div>
+</div>
+<div class="cred peq sec"><span>{SITIO.socias.join(' · ')}</span>
+  <span>Fotografía: {SITIO.fotografo.url ? <a href={SITIO.fotografo.url} rel="noopener">{SITIO.fotografo.nombre}</a> : SITIO.fotografo.nombre}</span></div>
+</footer>

@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pleno from '../../components/Pleno.astro';
+import Foto from '../../components/Foto.astro';
+import Falta from '../../components/Falta.astro';
+import Cierre from '../../components/Cierre.astro';
+import { num } from '../../lib/sitio';
+import { obrasOrdenadas, urlObra, vtObra, type Obra } from '../../lib/obras';
+
+export async function getStaticPaths() {
+  const obras = await obrasOrdenadas();
+  return obras.map((o, i) => ({
+    params: { slug: o.id },
+    props: { obra: o, ant: obras[(i - 1 + obras.length) % obras.length], sig: obras[(i + 1) % obras.length] },
+  }));
+}
+const { obra, ant, sig } = Astro.props as { obra: Obra; ant: Obra; sig: Obra };
+const d = obra.data;
+
+// La galería se arma en filas de 12 columnas. En una fila 4 + 8, la de 4 llena el alto de la de 8.
+type Item = (typeof d.galeria)[number] & { cls: string; r: string; s: number };
+const bloques: (Item | { pleno: (typeof d.galeria)[number] })[] = [];
+let fila: Item[] = [];
+const cerrar = () => {
+  const spans = fila.map((f) => f.s).join('+');
+  for (const f of fila) {
+    if (spans === '4+8' || spans === '8+4') { f.r = f.s === 8 ? '4/3' : '3/4'; f.cls = f.s === 4 ? 'llena' : ''; }
+  }
+  bloques.push(...fila); fila = [];
+};
+for (const g of d.galeria) {
+  if (g.ancho === 'pleno') { cerrar(); bloques.push({ pleno: g }); continue; }
+  const s = g.ancho as number;
+  if (fila.reduce((a, f) => a + f.s, 0) + s > 12) cerrar();
+  const r = s >= 12 ? '21/9' : s >= 8 ? '4/3' : s >= 6 ? '4/5' : '4/5';
+  fila.push({ ...g, s, r, cls: '' });
+}
+cerrar();
+const tipoTxt = d.tipo === 'Interiorismo' ? '¿Un interior parecido?' : d.tipo === 'Diseño a medida' ? '¿Una pieza a medida?' : '¿Tiene un proyecto en mente?';
+---
+<Base titulo={d.nombre} activo="Proyectos" descripcion={`${d.nombre}: ${d.tipo.toLowerCase()} de pm estudio en Mar del Plata.`} imagen={d.portada.src.src}>
+  <section class="ficha-cab grilla">
+    <Pleno foto={d.portada} portada prioridad vt={vtObra(obra)}>
+      <div class="sobre-foto ficha-titulo"><div>
+        <p class="migas"><a href="/proyectos/">Proyectos</a><span>/</span><span>{num(d.orden)}</span></p>
+        <h1>{d.nombre}</h1></div>
+        <span class="tenue">{d.tipo}{d.estado === 'En obra' && ' · En obra'}</span>
+      </div>
+    </Pleno>
+    <div class="c"><dl class="tecnica">
+      <div><dt class="etiqueta">Barrio</dt><dd>{d.barrio ? <>{d.barrio}{!d.barrioConfirmado && <> <span class="falta">[a confirmar]</span></>}</> : <Falta />}</dd></div>
+      <div><dt class="etiqueta">Año</dt><dd>{d.anio ?? <Falta />}</dd></div>
+      <div><dt class="etiqueta">Superficie</dt><dd>{d.superficie ? `${d.superficie} m²` : <><Falta /> m²</>}</dd></div>
+      <div><dt class="etiqueta">Tipo</dt><dd>{d.tipo}</dd></div>
+      <div><dt class="etiqueta">Estado</dt><dd>{d.estado}</dd></div>
+    </dl></div>
+  </section>
+
+  <section class="relato grilla">
+    <h2 class="c" style="--s:2">El encargo</h2>
+    <p class="ini" style="--i:3;--s:4">{d.encargo ?? <Falta t="dos o tres frases del estudio sobre el punto de partida y qué había que resolver" />}</p>
+    <h2 class="ini" style="--i:8;--s:1">La propuesta</h2>
+    <p class="ini" style="--i:9;--s:4">{d.propuesta ?? <Falta t="las decisiones del proyecto: distribución, materiales, piezas a medida" />}</p>
+  </section>
+
+  {bloques.length > 0 && (
+    <section class="galeria grilla" aria-label="Galería">
+      {bloques.map((b) => 'pleno' in b
+        ? <Pleno foto={b.pleno} />
+        : <figure class:list={['c', b.cls]} style={`--s:${b.s};--r:${b.r};--op:${b.op}`}><Foto src={b.src} alt={b.alt} sizes={`(min-width: 640px) ${Math.round(b.s / 12 * 100)}vw, 100vw`} /></figure>)}
+    </section>
+  )}
+
+  {d.proceso && (
+    <section class="proceso grilla" aria-labelledby="t-proc">
+      <div class="c cabeza"><h2 id="t-proc">En proceso</h2><span class="peq sec">Antes y durante la obra</span></div>
+      <figure class="c diptico" style="--s:6"><Foto src={d.proceso.antes.src} alt={d.proceso.antes.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">Antes · {d.proceso.antesFecha}</span></figure>
+      <figure class="c diptico" style="--s:6"><Foto src={d.proceso.durante.src} alt={d.proceso.durante.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">En obra · {d.proceso.duranteFecha}</span></figure>
+    </section>
+  )}
+
+  {d.materiales.length > 0 && (
+    <section class="materiales grilla">
+      <div class="c cabeza" style="margin-bottom:8px"><h2>Materiales</h2>{d.materialesAConfirmar && <span class="peq sec">Leídos de las fotos, a confirmar con el estudio</span>}</div>
+      <dl class="c">{d.materiales.map((m) => <div><dt class="etiqueta">{m.k}</dt><dd>{m.v ?? <Falta />}</dd></div>)}</dl>
+    </section>
+  )}
+
+  <div class="credito grilla"><p class="linea peq sec"><span>Fotografía: Francisco Deleonardis</span><span class="dato">{d.fotoFecha}</span></p></div>
+
+  <nav class="vecinos grilla" aria-label="Otros proyectos">
+    <a class="vecino c" href={urlObra(ant)} style="--s:5"><Foto src={ant.data.portada.src} alt="" sizes="112px" /><span><span class="dato sec">← {num(ant.data.orden)} · {ant.data.tipo}</span><b>{ant.data.nombre}</b></span></a>
+    <a class="vecino der ini" href={urlObra(sig)} style="--i:8;--s:5"><span><span class="dato sec">{num(sig.data.orden)} · {sig.data.tipo} →</span><b>{sig.data.nombre}</b></span><Foto src={sig.data.portada.src} alt="" sizes="112px" /></a>
+  </nav>
+
+  <Cierre titulo={tipoTxt} texto="Cuéntenos el espacio y lo que necesita." boton="Consultar por WhatsApp" mensaje={`Hola, vi ${d.nombre} en la web y quería consultar.`} />
+</Base>

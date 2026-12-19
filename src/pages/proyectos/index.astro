@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Cierre from '../../components/Cierre.astro';
+import { num } from '../../lib/sitio';
+import { obrasOrdenadas, urlObra, vtObra } from '../../lib/obras';
+const obras = await obrasOrdenadas();
+const tipos = [...new Set(obras.map((o) => o.data.tipo))];
+// La tarjeta toma el tamaño de la obra: obra grande 7 columnas, pieza o espacio chico 5. Se desfasan en vertical.
+const tam = (t: string) => (t === 'Diseño a medida' || t === 'Reforma' ? 5 : 7);
+---
+<Base titulo="Proyectos" activo="Proyectos" descripcion="Obras de pm estudio: arquitectura, interiorismo, reformas y diseño a medida en Mar del Plata.">
+  <section class="grilla con-barra">
+    <div class="c cabeza"><h1 class="titulo-pag" style="margin:0">Proyectos <span class="dato tenue">{num(obras.length)}</span></h1></div>
+    <ul class="c filtro" aria-label="Filtrar por tipo">
+      <li><button type="button" aria-pressed="true" data-tipo="">Todos</button></li>
+      {tipos.map((t) => <li><button type="button" aria-pressed="false" data-tipo={t}>{t}</button></li>)}
+    </ul>
+  </section>
+  <section class="grilla indice" aria-label="Obras">
+    {obras.map((o, i) => (
+      <a class="tarjeta" href={urlObra(o)} data-tipo={o.data.tipo} style={`--s:${tam(o.data.tipo)};--d:${i % 2 ? '96px' : '0'};--r:${tam(o.data.tipo) === 7 ? '4/3' : '4/5'};--op:${o.data.portada.op}`}>
+        <figure><Foto src={o.data.portada.src} alt={o.data.portada.alt} sizes="(min-width: 640px) 58vw, 100vw" vt={vtObra(o)} prioridad={i < 2} /></figure>
+        <div class="pie"><span class="dato tenue">{num(o.data.orden)}</span><h3>{o.data.nombre}{o.data.estado === 'En obra' && <span class="estado">En obra</span>}</h3><span class="peq tenue">{o.data.tipo}</span></div>
+      </a>
+    ))}
+  </section>
+  <Cierre />
+</Base>
+<script>
+  const bs = [...document.querySelectorAll<HTMLButtonElement>('.filtro button')];
+  const ts = [...document.querySelectorAll<HTMLElement>('.indice .tarjeta')];
+  bs.forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.tipo;
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const vt = (document as any).startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const f = () => ts.forEach((c) => (c.hidden = !!t && c.dataset.tipo !== t));
+    vt ? (document as any).startViewTransition(f) : f();
+  }));
+</script>

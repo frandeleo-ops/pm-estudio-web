@@ -1,0 +1,15 @@
+---
+import { LOGO } from '../lib/logo';
+// variante: 'marca' (P + m, para la barra) | 'logo' (con bajada) | 'grande' (con trazo animable)
+const { variante = 'logo', class: cls = '' } = Astro.props;
+const anim = variante === 'grande';
+---
+{variante === 'marca' ? (
+  <svg class={cls} viewBox={LOGO.MVB} aria-hidden="true"><path d={LOGO.P} fill="currentColor" /><path d={LOGO.M} fill="none" stroke="currentColor" stroke-width={LOGO.SW} stroke-linecap="round" stroke-linejoin="round" /></svg>
+) : (
+  <svg class={cls} viewBox={LOGO.VB} role="img" aria-label="pm arquitectura & diseño">
+    <path class="lp" d={LOGO.P} fill="currentColor" />
+    <path class="lm" pathLength={anim ? 1 : undefined} d={LOGO.M} fill="none" stroke="currentColor" stroke-width={LOGO.SW} stroke-linecap="round" stroke-linejoin="round" />
+    <path class="lt" d={LOGO.TAG} fill="currentColor" />
+  </svg>
+)}

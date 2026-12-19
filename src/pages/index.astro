@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Pleno from '../components/Pleno.astro';
+import Rotulo from '../components/Rotulo.astro';
+import Logo from '../components/Logo.astro';
+import Foto from '../components/Foto.astro';
+import Falta from '../components/Falta.astro';
+import Cierre from '../components/Cierre.astro';
+import { LOGO } from '../lib/logo';
+import { SITIO, num } from '../lib/sitio';
+import { obrasOrdenadas, urlObra, vtObra } from '../lib/obras';
+const obras = await obrasOrdenadas();
+const destacada = obras.find((o) => o.data.destacada) ?? obras[0];
+const resto = obras.filter((o) => o !== destacada);
+const enProceso = obras.find((o) => o.data.proceso);
+---
+<Base sinMarca imagen={destacada.data.portada.src.src}>
+  <section class="entrada" aria-label="Obra destacada">
+    <Pleno foto={destacada.data.portada} id="hero" portada prioridad vt={vtObra(destacada)}>
+      <div class="entrada-logo" id="elogo" style={`--cx:${LOGO.COLA_X};--cy:${LOGO.COLA_Y}`}>
+        <Logo variante="grande" class="logo-grande" /><span class="cola" aria-hidden="true"></span>
+      </div>
+      <Rotulo n={num(destacada.data.orden)} nombre={destacada.data.nombre} tipo={destacada.data.tipo} estado={destacada.data.estado} href={urlObra(destacada)} />
+    </Pleno>
+  </section>
+
+  <section class="manifiesto grilla"><div class="c">
+    <h1>Estudio de arquitectura y diseño en Mar del Plata</h1>
+    <p class="bajada"><Falta t="manifiesto aprobado" /></p>
+  </div></section>
+
+  <section class="obra" aria-labelledby="t-obra">
+    <div class="grilla"><div class="c cabeza"><h2 id="t-obra">Obra <span class="dato tenue">{num(obras.length)}</span></h2><a class="subrayar" href="/proyectos/">Ver todos</a></div></div>
+    {resto.map((o) => (
+      <article class="panel">
+        <Pleno foto={o.data.portada} vt={vtObra(o)}>
+          <Rotulo n={num(o.data.orden)} nombre={o.data.nombre} tipo={o.data.tipo} estado={o.data.estado} href={urlObra(o)} />
+        </Pleno>
+      </article>
+    ))}
+  </section>
+
+  {enProceso?.data.proceso && (
+    <section class="proceso grilla" aria-labelledby="t-proc">
+      <div class="c cabeza"><h2 id="t-proc">En proceso</h2><a class="peq" href={urlObra(enProceso)}>{num(enProceso.data.orden)} · {enProceso.data.nombre} · {enProceso.data.tipo}</a></div>
+      <figure class="c diptico" style="--s:6"><Foto src={enProceso.data.proceso.antes.src} alt={enProceso.data.proceso.antes.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">Antes · {enProceso.data.proceso.antesFecha}</span></figure>
+      <figure class="c diptico" style="--s:6"><Foto src={enProceso.data.proceso.durante.src} alt={enProceso.data.proceso.durante.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">En obra · {enProceso.data.proceso.duranteFecha}</span></figure>
+      <div class="c nota"><p class="peq"><Falta t="una línea del estudio sobre la obra" /></p><p class="peq sec">El comparador antes / después se activa con la foto final.</p></div>
+    </section>
+  )}
+
+  <section class="banda grilla" aria-labelledby="t-est">
+    <div class="linea"></div>
+    <h2 id="t-est" class="c peq sec" style="--s:3">Estudio</h2>
+    <div class="ini" style="--i:4;--s:7"><p class="sub">{SITIO.socias.join(' y ')}.</p><p class="sub"><Falta t="una línea sobre trayectoria y enfoque" /></p></div>
+    <a class="ini peq subrayar" href="/estudio/" style="--i:11;--s:2;justify-self:end;align-self:start">Conocer el estudio <span class="flecha">→</span></a>
+  </section>
+
+  <section class="banda grilla" aria-labelledby="t-serv">
+    <div class="linea"></div>
+    <h2 id="t-serv" class="c peq sec" style="--s:3">Servicios</h2>
+    <ul class="servicios ini" style="--i:4;--s:9">
+      {SITIO.servicios.map((s, i) => <li><span class="dato sec">{num(i + 1)}</span><span class="sub">{s}</span></li>)}
+    </ul>
+  </section>
+
+  <Cierre />
+</Base>

@@ -1,0 +1,10 @@
+---
+import Foto from './Foto.astro';
+// Foto a sangre y a pantalla completa. Llega apenas difuminada y queda nítida al subir (ver revelar() en Base).
+const { foto, id, imgId, vt, prioridad = false, portada = false } = Astro.props;
+const style = `--op:${foto.op ?? '50% 50%'}${foto.opm ? `;--opm:${foto.opm}` : ''}`;
+---
+<figure class="pleno" id={id} data-portada={portada ? '' : undefined} style={style}>
+  <Foto src={foto.src} alt={foto.alt} prioridad={prioridad} id={imgId} vt={vt} />
+  <slot />
+</figure>
