@@ -38,7 +38,7 @@ for (const g of d.galeria) {
 cerrar();
 const tipoTxt = d.tipo === 'Interiorismo' ? '¿Un interior parecido?' : d.tipo === 'Diseño a medida' ? '¿Una pieza a medida?' : '¿Tiene un proyecto en mente?';
 ---
-<Base titulo={d.nombre} activo="Proyectos" descripcion={`${d.nombre}: ${d.tipo.toLowerCase()} de pm estudio en Mar del Plata.`} imagen={d.portada.src.src}>
+<Base titulo={d.nombre} activo="Proyectos" descripcion={`${d.nombre}: ${d.tipo.toLowerCase()} de pm estudio en Mar del Plata.`} imagen={d.portada.src}>
   <section class="ficha-cab grilla">
     <Pleno foto={d.portada} portada prioridad vt={vtObra(obra)}>
       <div class="sobre-foto ficha-titulo"><div>

@@ -13,8 +13,19 @@ const obras = await obrasOrdenadas();
 const destacada = obras.find((o) => o.data.destacada) ?? obras[0];
 const resto = obras.filter((o) => o !== destacada);
 const enProceso = obras.find((o) => o.data.proceso);
+// Datos del estudio para Google. Solo lo confirmado: teléfono, mail y horario se suman cuando estén.
+const estudioLD = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'pm estudio',
+  description: 'Estudio de arquitectura y diseño en Mar del Plata.', url: Astro.site?.href,
+  image: new URL('/og.jpg', Astro.site ?? Astro.url).href,
+  address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, addressLocality: SITIO.ciudad, addressRegion: 'Buenos Aires', addressCountry: 'AR' },
+  areaServed: SITIO.ciudad,
+  founder: SITIO.socias.map((n) => ({ '@type': 'Person', name: n.replace(/^Arq\. /, ''), jobTitle: 'Arquitecta' })),
+  sameAs: [`https://www.instagram.com/${SITIO.instagram}/`],
+  ...(SITIO.whatsapp ? { telephone: SITIO.whatsapp } : {}), ...(SITIO.mail ? { email: SITIO.mail } : {}),
+};
 ---
-<Base sinMarca imagen={destacada.data.portada.src.src}>
+<Base sinMarca descripcion="pm estudio, arquitectura y diseño en Mar del Plata. Reformas, interiorismo, diseño a medida y obra nueva." jsonld={estudioLD}>
   <section class="entrada" aria-label="Obra destacada">
     <Pleno foto={destacada.data.portada} id="hero" portada prioridad vt={vtObra(destacada)}>
       <div class="entrada-logo" id="elogo" style={`--cx:${LOGO.COLA_X};--cy:${LOGO.COLA_Y}`}>

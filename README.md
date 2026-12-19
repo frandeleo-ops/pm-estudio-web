@@ -22,3 +22,10 @@ Un dato en `null` se muestra en la página como `[FALTA]`: no se inventa. Las fo
 Hasta el lanzamiento el sitio queda fuera de los buscadores: `publico: false` en `src/lib/sitio.ts`, `public/robots.txt` y el encabezado `X-Robots-Tag` de `netlify.toml`. Las tres cosas se cambian juntas.
 
 Fotografía: Francisco Deleonardis.
+
+## Google y al compartir
+
+- Cada página tiene descripción e imagen para WhatsApp y redes (1200 × 630). Inicio, Estudio y Contacto usan `public/og.jpg` (portada con el logo; se regenera con `node scripts/og.mjs`). Cada ficha usa su portada.
+- Inicio lleva los datos del estudio para Google (JSON-LD). Teléfono y mail se agregan solos cuando se cargan en `src/lib/sitio.ts`.
+- El mapa del sitio está en `/sitemap.xml`.
+- **Al publicar:** `publico: true` en `src/lib/sitio.ts`, quitar el `X-Robots-Tag` de `netlify.toml` y cambiar `public/robots.txt` por `Allow: /` más la línea `Sitemap: https://<dominio>/sitemap.xml`.

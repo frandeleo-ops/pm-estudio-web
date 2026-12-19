@@ -2,9 +2,14 @@
 import '../styles/site.css';
 import '../styles/extra.css';
 import Nav from '../components/Nav.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { SITIO } from '../lib/sitio';
-interface Props { titulo?: string; descripcion?: string; activo?: string; sinMarca?: boolean; imagen?: string }
-const { titulo, descripcion = SITIO.descripcion, activo = '', sinMarca = false, imagen } = Astro.props;
+interface Props { titulo?: string; descripcion?: string; activo?: string; sinMarca?: boolean; imagen?: ImageMetadata; posicion?: string; jsonld?: object }
+const { titulo, descripcion = SITIO.descripcion, activo = '', sinMarca = false, imagen, posicion = 'center', jsonld } = Astro.props;
+// Imagen al compartir (WhatsApp, redes): 1200 × 630. Sin foto propia, la portada con el logo (public/og.jpg, ver scripts/og.mjs).
+const og = imagen ? (await getImage({ src: imagen, width: 1200, height: 630, fit: 'cover', position: posicion, format: 'jpg', quality: 80 })).src : '/og.jpg';
+const base = Astro.site ?? Astro.url;
 const t = titulo ? `${titulo} · pm estudio` : 'pm estudio · arquitectura y diseño en Mar del Plata';
 const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -21,7 +26,14 @@ const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
   <meta property="og:description" content={descripcion} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
-  {imagen && <meta property="og:image" content={new URL(imagen, Astro.site ?? Astro.url).href} />}
+  <meta property="og:site_name" content="pm estudio" />
+  {canonica && <meta property="og:url" content={canonica} />}
+  <meta property="og:image" content={new URL(og, base).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FFFFFF" />
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/switzer-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />

@@ -1,0 +1,10 @@
+import sharp from 'sharp';
+const foto = '/home/user/sitio/src/content/obras/departamento-varese/01.jpg';
+const logo = '/mnt/project-files/pm-estudio/logo/logo-blanco.svg';
+const W=1200,H=630;
+const base = await sharp(foto).resize(W,H,{fit:'cover',position:'centre'}).toBuffer();
+const velo = Buffer.from(`<svg width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D1C1A" stop-opacity=".34"/><stop offset="1" stop-color="#1D1C1A" stop-opacity=".5"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`);
+const lg = await sharp(logo,{density:300}).resize({width:460}).png().toBuffer();
+const m = await sharp(lg).metadata();
+await sharp(base).composite([{input:velo},{input:lg,left:Math.round((W-m.width)/2),top:Math.round((H-m.height)/2)}]).jpeg({quality:82,mozjpeg:true}).toFile('/home/user/sitio/public/og.jpg');
+console.log(m.width,m.height);
