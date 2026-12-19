@@ -42,3 +42,37 @@ html,body{margin:0;background:#FFFFFF}
   .indice{row-gap:48px}.indice .tarjeta{grid-column:1/-1;margin-top:0}
   .lista-datos{grid-template-columns:1fr}
 }
+
+/* ============ Detalles elegidos por Fran en el laboratorio (2026-12-19) ============ */
+/* Portada: se enfoca sola al cargar, como un lente (--h de 1 a 0 en 1,6 s). No depende del scroll. */
+@keyframes pm-enfoque{from{filter:blur(7px);transform:scale(1.025)}to{filter:blur(0);transform:scale(1)}}
+.pleno[data-portada] img{filter:none;transform:none;opacity:1;animation:pm-enfoque 1.6s cubic-bezier(.65,0,.35,1) .1s both}
+/* Resto de las fotos a pantalla completa: acercamiento lento al entrar en pantalla */
+.pleno:not([data-portada]) img{filter:none;opacity:0;transform:scale(1.1);transition:opacity 1.2s ease,transform 2.6s cubic-bezier(.22,1,.36,1)}
+.pleno.visto:not([data-portada]) img{opacity:1;transform:scale(1)}
+/* Rótulos: el texto sube detrás de una máscara cuando la foto ya apareció */
+.pleno .sobre-foto a{overflow:hidden}
+.pleno .sobre-foto a>*{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.pleno.visto .sobre-foto a>*{transform:none;transition-delay:.7s}
+.pleno.visto .sobre-foto a>*+*{transition-delay:.8s}
+.pleno.visto .sobre-foto a>*+*+*{transition-delay:.9s}
+.pleno[data-portada].visto .sobre-foto a>*{transition-delay:1.4s}
+.ficha-titulo>div,.ficha-titulo>span{overflow:hidden}
+/* Serif del logo (Bodoni Moda) para nombres, manifiesto y cierre, contra la sans chica */
+.sobre-foto a>span:nth-child(2){font-family:"Bodoni Moda",serif;font-size:clamp(18px,1.7cqw,26px);letter-spacing:0;text-transform:none;line-height:1}
+.sobre-foto .estado,.ficha-titulo .migas{font-family:var(--pm-sans)}
+.manifiesto h1,.cierre h2{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6cqw,40px);line-height:1.15;letter-spacing:-.005em;text-transform:none;font-weight:400}
+.manifiesto h1{max-width:22em;margin-inline:auto}
+.ficha-titulo h1{font-family:"Bodoni Moda",serif;font-size:clamp(28px,3.2cqw,52px);line-height:1;letter-spacing:-.01em;text-transform:none;margin-top:6px}
+.vecino b,.tarjeta h3{font-family:"Bodoni Moda",serif;font-size:20px;letter-spacing:0;text-transform:none;font-weight:400}
+.titulo-pag{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6cqw,40px);letter-spacing:-.005em;text-transform:none;line-height:1.1}
+/* Línea de avance: 1 px arriba, avanza con la página; blanca sobre foto, grafito sobre blanco */
+#avance{position:fixed;left:0;top:0;height:1px;width:100%;transform-origin:left;transform:scaleX(var(--a,0));background:currentColor;color:var(--pm-grafito);z-index:31;pointer-events:none}
+#avance.sobre{color:#fff}
+@container sitio (max-width:639px){
+  .sobre-foto a>span:nth-child(2){font-size:20px}
+  .ficha-titulo h1{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pleno img,.pleno .sobre-foto a>*{animation:none!important;transition:none!important;transform:none!important;opacity:1!important;filter:none!important}
+}

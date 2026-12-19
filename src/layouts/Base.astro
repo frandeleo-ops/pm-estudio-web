@@ -24,16 +24,20 @@ const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
   {imagen && <meta property="og:image" content={new URL(imagen, Astro.site ?? Astro.url).href} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/switzer-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <style is:global>
     @font-face{font-family:Switzer;src:url(/fonts/switzer-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
     @font-face{font-family:Switzer;src:url(/fonts/switzer-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
     @font-face{font-family:Switzer;src:url(/fonts/switzer-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+    @font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+    @font-face{font-family:"Bodoni Moda";src:url(/fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
     @font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
   </style>
 </head>
 <body>
 <div class="pm-sitio"><div class="pm">
   <a class="saltar" href="#contenido">Ir al contenido</a>
+  <div id="avance" aria-hidden="true"></div>
   <Nav activo={activo} sinMarca={sinMarca} />
   <main id="contenido"><slot /></main>
 </div></div>
@@ -59,21 +63,25 @@ const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
     }
     navb.classList.toggle('sobre', plenos.some((p) => { const r = p.getBoundingClientRect(); return r.top <= 36 && r.bottom >= 36; }));
   }
-  // Fotos a pantalla completa: llegan apenas difuminadas y quedan nítidas al subir.
-  // La portada se aclara con el primer 45 % de pantalla de scroll.
+  // Portada: se enfoca sola al cargar. Las demás fotos aparecen con un acercamiento lento cuando entran en pantalla.
+  const portadas = plenos.filter((p) => p.hasAttribute('data-portada'));
+  const av = document.getElementById('avance')!;
+  function enfocar() { portadas.forEach((p) => p.classList.add('visto')); }
   let pend = false;
   function revelar() {
-    pend = false; const vh = innerHeight;
+    pend = false;
     for (const p of plenos) {
-      if (rm.matches) { p.style.setProperty('--v', '0'); continue; }
-      const r = p.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) continue;
-      const k = p.hasAttribute('data-portada') ? .12 + scrollY / (vh * .45) : (vh - r.top) / (vh * .75);
-      const v = 1 - ease(Math.min(1, Math.max(0, k)));
-      p.style.setProperty('--v', v.toFixed(3)); p.classList.toggle('anima', v > .001 && v < .999);
+      if (p.classList.contains('visto')) continue;
+      const r = p.getBoundingClientRect();
+      if (rm.matches || (r.top < innerHeight * .82 && r.bottom > 0)) p.classList.add('visto');
     }
+    const h = document.documentElement.scrollHeight - innerHeight;
+    av.style.setProperty('--a', h > 0 ? (scrollY / h).toFixed(4) : '0');
+    av.classList.toggle('sobre', navb.classList.contains('sobre'));
   }
-  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(() => { revelar(); pintar(); }); } };
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pintar(); revelar(); }); } };
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+  enfocar();
 
   // Entrada de Inicio: el trazo dibuja la m, aparece la P, la bajada y la línea sigue hasta el borde. Una vez por visita.
   if (el && !rm.matches) {
@@ -94,7 +102,7 @@ const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
   bm.addEventListener('click', () => abrir(true));
   cerrar.addEventListener('click', () => abrir(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !capa.hidden) abrir(false); });
-  pintar(); revelar();
+  pintar(); requestAnimationFrame(() => requestAnimationFrame(revelar));
 </script>
 </body>
 </html>
