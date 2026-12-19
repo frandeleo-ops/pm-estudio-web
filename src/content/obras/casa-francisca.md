@@ -1,5 +1,6 @@
 ---
 nombre: Casa Francisca
+bajada: "Una reforma en curso, con piedra en tiras, porcelanato claro y la estructura a la vista."
 orden: 5
 tipo: Reforma
 estado: En obra

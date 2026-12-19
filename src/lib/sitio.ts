@@ -10,6 +10,13 @@ export const SITIO = {
   instagram: 'pm.arqestudio',
   fotografo: { nombre: 'Francisco Deleonardis', url: null as string | null },
   servicios: ['Reformas', 'Interiorismo', 'Diseño a medida', 'Arquitectura'],
+  // Qué incluye cada servicio (borrador aprobado por Fran el 2026-12-19). falta = dato a confirmar con el estudio.
+  serviciosDetalle: {
+    'Reformas': { t: 'Renovación de ambientes existentes, del relevamiento a la terminación.' },
+    'Interiorismo': { t: 'Distribución, materiales, iluminación y equipamiento de cada espacio.' },
+    'Diseño a medida': { t: 'Muebles y piezas diseñados para un lugar y un uso precisos.' },
+    'Arquitectura': { t: 'Proyecto de obra nueva y ampliaciones.', falta: 'si incluyen dirección de obra y trámites municipales' },
+  } as Record<string, { t: string; falta?: string }>,
   // false hasta el lanzamiento: noindex en todas las páginas y robots.txt cerrado
   publico: false,
 };

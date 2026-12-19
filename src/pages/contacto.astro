@@ -5,11 +5,11 @@ import Pie from '../components/Pie.astro';
 import { SITIO, waLink } from '../lib/sitio';
 const wa = waLink('Hola, les escribo desde la web.');
 ---
-<Base titulo="Contacto" activo="Contacto" descripcion="Contacto de pm estudio, Avellaneda 2772, Mar del Plata.">
+<Base titulo="Contacto" activo="Contacto" descripcion="Contacto de pm estudio, Avellaneda 2772, Mar del Plata. Consultas por WhatsApp.">
   <section class="grilla con-barra relato">
     <h1 class="c titulo-pag" style="--s:2">Contacto</h1>
     <div class="ini texto-corrido" style="--i:3;--s:5">
-      <p>Cuéntenos el espacio y lo que necesita. Respondemos por WhatsApp. <Falta t="copy aprobado y tiempo de respuesta" /></p>
+      <p>Cuéntenos qué espacio quiere transformar y qué necesita. Respondemos por WhatsApp. <Falta t="tiempo de respuesta, si quieren comprometerlo" /></p>
       <p style="margin-top:28px">{wa ? <a class="boton" href={wa} rel="noopener">Escribir por WhatsApp <span class="flecha">→</span></a> : <span class="boton" aria-disabled="true">Escribir por WhatsApp <Falta t="número" /></span>}</p>
     </div>
     <dl class="ini lista-datos" style="--i:3;--s:10;margin-top:72px">

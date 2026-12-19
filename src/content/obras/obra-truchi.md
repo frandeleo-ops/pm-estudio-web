@@ -1,5 +1,6 @@
 ---
 nombre: Obra Truchi
+bajada: "Una casa en obra: muros revocados, piedra laja y un fogonero en el patio."
 orden: 4
 tipo: Arquitectura
 estado: En obra

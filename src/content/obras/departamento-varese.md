@@ -1,5 +1,6 @@
 ---
 nombre: Departamento Varese
+bajada: "Un departamento frente al mar, con la vista como protagonista y la madera como abrigo."
 orden: 1
 tipo: Interiorismo
 estado: Terminado

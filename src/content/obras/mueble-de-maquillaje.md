@@ -1,5 +1,6 @@
 ---
 nombre: Mueble de maquillaje
+bajada: "Un mueble blanco con estantes iluminados, pensado para el uso diario."
 orden: 3
 tipo: Diseño a medida
 estado: Terminado

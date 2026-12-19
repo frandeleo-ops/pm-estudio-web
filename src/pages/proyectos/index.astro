@@ -9,7 +9,7 @@ const tipos = [...new Set(obras.map((o) => o.data.tipo))];
 // La tarjeta toma el tamaño de la obra: obra grande 7 columnas, pieza o espacio chico 5. Se desfasan en vertical.
 const tam = (t: string) => (t === 'Diseño a medida' || t === 'Reforma' ? 5 : 7);
 ---
-<Base titulo="Proyectos" activo="Proyectos" descripcion="Obras de pm estudio: arquitectura, interiorismo, reformas y diseño a medida en Mar del Plata.">
+<Base titulo="Proyectos" activo="Proyectos" descripcion="Obras de pm estudio en Mar del Plata: reformas, interiorismo, diseño a medida y arquitectura.">
   <section class="grilla con-barra">
     <div class="c cabeza"><h1 class="titulo-pag" style="margin:0">Proyectos <span class="dato tenue">{num(obras.length)}</span></h1></div>
     <ul class="c filtro" aria-label="Filtrar por tipo">

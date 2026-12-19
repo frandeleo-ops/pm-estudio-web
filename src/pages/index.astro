@@ -37,7 +37,7 @@ const estudioLD = {
 
   <section class="manifiesto grilla"><div class="c">
     <h1>Estudio de arquitectura y diseño en Mar del Plata</h1>
-    <p class="bajada"><Falta t="manifiesto aprobado" /></p>
+    <p class="bajada">Proyectamos y dirigimos obras de arquitectura, interiorismo y diseño a medida. Cada encargo empieza por escuchar cómo se vive el espacio. <Falta t="confirmar que dirigen obra" /></p>
   </div></section>
 
   <section class="obra" aria-labelledby="t-obra">
@@ -56,14 +56,14 @@ const estudioLD = {
       <div class="c cabeza"><h2 id="t-proc">En proceso</h2><a class="peq" href={urlObra(enProceso)}>{num(enProceso.data.orden)} · {enProceso.data.nombre} · {enProceso.data.tipo}</a></div>
       <figure class="c diptico" style="--s:6"><Foto src={enProceso.data.proceso.antes.src} alt={enProceso.data.proceso.antes.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">Antes · {enProceso.data.proceso.antesFecha}</span></figure>
       <figure class="c diptico" style="--s:6"><Foto src={enProceso.data.proceso.durante.src} alt={enProceso.data.proceso.durante.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">En obra · {enProceso.data.proceso.duranteFecha}</span></figure>
-      <div class="c nota"><p class="peq"><Falta t="una línea del estudio sobre la obra" /></p><p class="peq sec">El comparador antes / después se activa con la foto final.</p></div>
+      <div class="c nota"><p class="peq">Una obra en curso, fotografiada mientras avanza. <Falta t="nota del estudio sobre la obra" /></p><p class="peq sec">El comparador antes / después se activa con la foto final.</p></div>
     </section>
   )}
 
   <section class="banda grilla" aria-labelledby="t-est">
     <div class="linea"></div>
     <h2 id="t-est" class="c peq sec" style="--s:3">Estudio</h2>
-    <div class="ini" style="--i:4;--s:7"><p class="sub">{SITIO.socias.join(' y ')}.</p><p class="sub"><Falta t="una línea sobre trayectoria y enfoque" /></p></div>
+    <div class="ini" style="--i:4;--s:7"><p class="sub">Mabis Paredes y Francisca Mazzuchi, arquitectas.</p><p class="sub"><Falta t="trayectoria: años de trabajo juntas o formación" /></p></div>
     <a class="ini peq subrayar" href="/estudio/" style="--i:11;--s:2;justify-self:end;align-self:start">Conocer el estudio <span class="flecha">→</span></a>
   </section>
 

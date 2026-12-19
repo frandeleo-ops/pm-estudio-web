@@ -1,5 +1,6 @@
 ---
 nombre: Baño Alem
+bajada: "Un baño renovado con superficies claras, luz indirecta y una bacha de apoyo."
 orden: 2
 tipo: Reforma
 estado: Terminado

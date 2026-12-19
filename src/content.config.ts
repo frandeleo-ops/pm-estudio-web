@@ -16,7 +16,8 @@ const obras = defineCollection({
       opm: z.string().optional(),
     });
     return z.object({
-      nombre: z.string(),
+      bajada: z.string().nullable().default(null),
+    nombre: z.string(),
       orden: z.number().int(),
       tipo: z.enum(['Arquitectura', 'Interiorismo', 'Reforma', 'Diseño a medida']),
       estado: z.enum(['Terminado', 'En obra']),

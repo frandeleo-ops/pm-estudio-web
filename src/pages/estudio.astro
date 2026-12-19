@@ -8,12 +8,12 @@ import { obrasOrdenadas } from '../lib/obras';
 const obras = await obrasOrdenadas();
 const foto = obras.find((o) => o.id === 'obra-truchi')?.data.galeria[0] ?? obras[0].data.portada;
 ---
-<Base titulo="Estudio" activo="Estudio" descripcion="pm estudio: Arq. Mabis Paredes y Arq. Francisca Mazzuchi. Arquitectura, interiorismo, reformas y diseño a medida en Mar del Plata.">
+<Base titulo="Estudio" activo="Estudio" descripcion="pm estudio: Arq. Mabis Paredes y Arq. Francisca Mazzuchi. Arquitectura y diseño en Mar del Plata.">
   <section class="grilla con-barra relato" style="padding-bottom:96px">
     <h1 class="c titulo-pag" style="--s:2">Estudio</h1>
     <div class="ini texto-corrido" style="--i:3;--s:6">
       <p>pm estudio es un estudio de arquitectura y diseño de Mar del Plata, a cargo de {SITIO.socias.join(' y ')}.</p>
-      <p><Falta t="dos o tres frases sobre cómo trabaja el estudio: del relevamiento a la obra, qué cuida, con quién trabaja" /></p>
+      <p>Cada proyecto empieza en el lugar: medimos, escuchamos y probamos alternativas antes de definir. Después acompañamos la obra hasta el último detalle. <Falta t="validar que el estudio trabaja así" /></p>
     </div>
   </section>
   <section class="grilla"><Pleno foto={foto} /></section>
@@ -21,14 +21,14 @@ const foto = obras.find((o) => o.id === 'obra-truchi')?.data.galeria[0] ?? obras
     <div class="linea"></div>
     <h2 id="t-socias" class="c peq sec" style="--s:3">Socias</h2>
     {SITIO.socias.map((s, i) => (
-      <div class="ini texto-corrido" style={`--i:${i ? 8 : 4};--s:4`}><p class="sub">{s}</p><p><Falta t="formación y una línea sobre su rol en el estudio" /></p></div>
+      <div class="ini texto-corrido" style={`--i:${i ? 8 : 4};--s:4`}><p class="sub">{s}</p><p>Arquitecta. <Falta t="universidad, año y rol en el estudio" /></p></div>
     ))}
   </section>
   <section class="banda grilla" id="servicios" aria-labelledby="t-serv">
     <div class="linea"></div>
     <h2 id="t-serv" class="c peq sec" style="--s:3">Servicios</h2>
     <dl class="ini lista-datos" style="--i:4;--s:9">
-      {SITIO.servicios.map((s, i) => <div><dt>{num(i + 1)} · {s}</dt><dd><Falta t="qué incluye" /></dd></div>)}
+      {SITIO.servicios.map((s, i) => <div><dt>{num(i + 1)} · {s}</dt><dd>{SITIO.serviciosDetalle[s].t}{SITIO.serviciosDetalle[s].falta && <> <Falta t={SITIO.serviciosDetalle[s].falta} /></>}</dd></div>)}
     </dl>
   </section>
   <Cierre />

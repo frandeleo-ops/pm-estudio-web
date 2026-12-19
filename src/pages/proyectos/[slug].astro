@@ -36,9 +36,16 @@ for (const g of d.galeria) {
   fila.push({ ...g, s, r, cls: '' });
 }
 cerrar();
-const tipoTxt = d.tipo === 'Interiorismo' ? '¿Un interior parecido?' : d.tipo === 'Diseño a medida' ? '¿Una pieza a medida?' : '¿Tiene un proyecto en mente?';
+// Cierre según el tipo de obra
+const CIERRES: Record<string, [string, string]> = {
+  'Reforma': ['¿Piensa en reformar?', 'Cuéntenos el espacio y lo que necesita.'],
+  'Interiorismo': ['¿Quiere repensar un interior?', 'Cuéntenos el espacio y lo que necesita.'],
+  'Diseño a medida': ['¿Necesita una pieza a medida?', 'Cuéntenos para qué lugar y qué uso.'],
+  'Arquitectura': ['¿Tiene un terreno o una ampliación en mente?', 'Cuéntenos el proyecto y en qué etapa está.'],
+};
+const [tipoTxt, cierreTxt] = CIERRES[d.tipo] ?? ['¿Tiene un proyecto en mente?', 'Cuéntenos el espacio y lo que necesita.'];
 ---
-<Base titulo={d.nombre} activo="Proyectos" descripcion={`${d.nombre}: ${d.tipo.toLowerCase()} de pm estudio en Mar del Plata.`} imagen={d.portada.src}>
+<Base titulo={d.nombre} activo="Proyectos" descripcion={d.bajada ? `${d.nombre}, ${d.tipo.toLowerCase()} de pm estudio. ${d.bajada}` : `${d.nombre}: ${d.tipo.toLowerCase()} de pm estudio en Mar del Plata.`} imagen={d.portada.src}>
   <section class="ficha-cab grilla">
     <Pleno foto={d.portada} portada prioridad vt={vtObra(obra)}>
       <div class="sobre-foto ficha-titulo"><div>
@@ -47,6 +54,7 @@ const tipoTxt = d.tipo === 'Interiorismo' ? '¿Un interior parecido?' : d.tipo =
         <span class="tenue">{d.tipo}{d.estado === 'En obra' && ' · En obra'}</span>
       </div>
     </Pleno>
+    {d.bajada && <p class="c bajada-obra">{d.bajada}</p>}
     <div class="c"><dl class="tecnica">
       <div><dt class="etiqueta">Barrio</dt><dd>{d.barrio ? <>{d.barrio}{!d.barrioConfirmado && <> <span class="falta">[a confirmar]</span></>}</> : <Falta />}</dd></div>
       <div><dt class="etiqueta">Año</dt><dd>{d.anio ?? <Falta />}</dd></div>
@@ -93,5 +101,5 @@ const tipoTxt = d.tipo === 'Interiorismo' ? '¿Un interior parecido?' : d.tipo =
     <a class="vecino der ini" href={urlObra(sig)} style="--i:8;--s:5"><span><span class="dato sec">{num(sig.data.orden)} · {sig.data.tipo} →</span><b>{sig.data.nombre}</b></span><Foto src={sig.data.portada.src} alt="" sizes="112px" /></a>
   </nav>
 
-  <Cierre titulo={tipoTxt} texto="Cuéntenos el espacio y lo que necesita." boton="Consultar por WhatsApp" mensaje={`Hola, vi ${d.nombre} en la web y quería consultar.`} />
+  <Cierre titulo={tipoTxt} texto={cierreTxt} boton="Consultar por WhatsApp" mensaje={`Hola, vi ${d.nombre} en la web y quería consultar.`} />
 </Base>
