@@ -41,7 +41,7 @@ const obras = defineCollection({
         })
         .optional(),
       // Pares antes / después tomados desde el mismo punto, ya alineados y del mismo tamaño
-      comparador: z.array(z.object({ titulo: z.string(), antes: foto, despues: foto })).default([]),
+      comparador: z.array(z.object({ titulo: z.string(), ancho: z.number().optional(), antes: foto, despues: foto })).default([]),
     });
   },
 });

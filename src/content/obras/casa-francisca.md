@@ -27,12 +27,14 @@ comparador:
   - titulo: Patio
     antes: { src: ./casa-francisca/comp-patio-antes.jpg, alt: Patio antes de la reforma, con portón de madera de garaje }
     despues: { src: ./casa-francisca/comp-patio-despues.jpg, alt: Patio después de la reforma, con ventanal corredizo de aluminio negro }
+  - titulo: Entrada
+    ancho: 4
+    antes: { src: ./casa-francisca/comp-entrada-antes.jpg, alt: Entrada antes, con puerta de madera abierta hacia un pasillo de paredes rojas }
+    despues: { src: ./casa-francisca/comp-entrada-despues.jpg, alt: Entrada después, con ventanal corredizo negro y el interior claro al fondo }
   - titulo: Comedor
+    ancho: 8
     antes: { src: ./casa-francisca/comp-comedor-antes.jpg, alt: Comedor antes, con piso cerámico rojizo, puertas de madera y bar }
     despues: { src: ./casa-francisca/comp-comedor-despues.jpg, alt: Comedor después, con piso claro y el muro de guardado al fondo }
-  - titulo: Mesa
-    antes: { src: ./casa-francisca/comp-mesa-antes.jpg, alt: Vista desde la mesa antes, con pared cerrada y ventana a la cocina }
-    despues: { src: ./casa-francisca/comp-mesa-despues.jpg, alt: Vista desde la mesa después, con el muro abierto hacia el living y el ventanal }
 proceso:
   antes: { src: ./casa-francisca/08.jpg, alt: Estado previo con paredes rojas, piso cerámico y sillón de cuero }
   antesFecha: Sep 2026
