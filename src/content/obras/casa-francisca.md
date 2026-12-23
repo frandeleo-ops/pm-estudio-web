@@ -1,24 +1,39 @@
 ---
 nombre: Casa Francisca
-bajada: "Una reforma en curso, con piedra en tiras, porcelanato claro y la estructura a la vista."
+bajada: "Una casa reformada: de los muros rojos y el piso cerámico a superficies claras, piedra y muebles a medida."
 orden: 5
 tipo: Reforma
-estado: En obra
-portada: { src: ./casa-francisca/01.jpg, alt: Ambiente en reforma con porcelanato claro, columna de piedra y viga expuesta, op: 50% 60%, opm: 45% 50% }
+estado: Terminado
+portada: { src: ./casa-francisca/t03.jpg, alt: Vista larga de la planta baja reformada, con piso claro, estantes de madera y ventanal al jardín, op: 50% 55%, opm: 55% 50% }
 materiales:
   - { k: Piso, v: Porcelanato claro de gran formato }
   - { k: Revestimiento, v: Piedra en tiras, tono arena }
-  - { k: Estructura, v: Viga metálica a la vista }
-fotoFecha: Octubre 2026
+  - { k: Estructura, v: Viga a la vista }
+  - { k: A medida, v: Mueble de guardado y TV con luz integrada, botellero }
+  - { k: Carpinterías, v: Ventanal corredizo de aluminio negro hacia el patio }
+fotoFecha: Diciembre 2026
 galeria:
-  - { src: ./casa-francisca/07.jpg, alt: Ambiente con piso nuevo y paneles de madera protegidos con cinta, ancho: pleno, op: 50% 55% }
-  - { src: ./casa-francisca/03.jpg, alt: Panel de piedra en tiras protegido con cinta azul, ancho: 4 }
-  - { src: ./casa-francisca/04.jpg, alt: Viga metálica marcada en obra, vista desde abajo, ancho: 4 }
-  - { src: ./casa-francisca/05.jpg, alt: Ambiente con piso nuevo, pared de piedra y paneles de madera protegidos, ancho: 4 }
-  - { src: ./casa-francisca/06.jpg, alt: Textura de la piedra en tiras, ancho: 12 }
+  - { src: ./casa-francisca/t28.jpg, alt: Mueble de guardado blanco y madera con TV y vitrinas iluminadas, ancho: pleno, op: 50% 50% }
+  - { src: ./casa-francisca/t34.jpg, alt: Botellero de madera bajo una repisa con flores, ancho: 4 }
+  - { src: ./casa-francisca/t02.jpg, alt: Muro completo de guardado con estantes, TV y la cocina al fondo, ancho: 8 }
+  - { src: ./casa-francisca/t31.jpg, alt: Palmera en maceta frente a una puerta vidriada de madera, ancho: 6 }
+  - { src: ./casa-francisca/t29.jpg, alt: Jarrón junto a una tira de luz cálida embutida en la madera, ancho: 6 }
+  - { src: ./casa-francisca/t11.jpg, alt: Patio con muro verde, piedra y el ventanal corredizo hacia la casa, ancho: pleno, op: 50% 50% }
+comparador:
+  - titulo: Patio
+    antes: { src: ./casa-francisca/comp-patio-antes.jpg, alt: Patio antes de la reforma, con portón de madera de garaje }
+    despues: { src: ./casa-francisca/comp-patio-despues.jpg, alt: Patio después de la reforma, con ventanal corredizo de aluminio negro }
+  - titulo: Comedor
+    antes: { src: ./casa-francisca/comp-comedor-antes.jpg, alt: Comedor antes, con piso cerámico rojizo, puertas de madera y bar }
+    despues: { src: ./casa-francisca/comp-comedor-despues.jpg, alt: Comedor después, con piso claro y el muro de guardado al fondo }
+  - titulo: Mesa
+    antes: { src: ./casa-francisca/comp-mesa-antes.jpg, alt: Vista desde la mesa antes, con pared cerrada y ventana a la cocina }
+    despues: { src: ./casa-francisca/comp-mesa-despues.jpg, alt: Vista desde la mesa después, con el muro abierto hacia el living y el ventanal }
 proceso:
   antes: { src: ./casa-francisca/08.jpg, alt: Estado previo con paredes rojas, piso cerámico y sillón de cuero }
   antesFecha: Sep 2026
   durante: { src: ./casa-francisca/02.jpg, alt: Durante la obra con porcelanato claro, paredes blancas y viga expuesta }
   duranteFecha: Oct 2026
+  despues: { src: ./casa-francisca/t04.jpg, alt: Planta baja terminada con piso claro y ventanal al jardín }
+  despuesFecha: Dic 2026
 ---

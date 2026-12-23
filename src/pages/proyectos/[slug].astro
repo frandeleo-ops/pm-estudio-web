@@ -4,6 +4,7 @@ import Pleno from '../../components/Pleno.astro';
 import Foto from '../../components/Foto.astro';
 import Falta from '../../components/Falta.astro';
 import Cierre from '../../components/Cierre.astro';
+import Comparador from '../../components/Comparador.astro';
 import { num } from '../../lib/sitio';
 import { obrasOrdenadas, urlObra, vtObra, type Obra } from '../../lib/obras';
 
@@ -79,11 +80,21 @@ const [tipoTxt, cierreTxt] = CIERRES[d.tipo] ?? ['¿Tiene un proyecto en mente?'
     </section>
   )}
 
+  {d.comparador.length > 0 && (
+    <section class="proceso comparadores grilla" aria-labelledby="t-comp">
+      <div class="c cabeza"><h2 id="t-comp">Antes y después</h2><span class="peq sec">Desde el mismo punto · deslice para comparar</span></div>
+      {d.comparador.map((p, i) => <Comparador par={p} sizes={i ? '(min-width: 640px) 50vw, 100vw' : '100vw'} class="c" style={`--s:${i ? 6 : 12}`} />)}
+    </section>
+  )}
+
   {d.proceso && (
-    <section class="proceso grilla" aria-labelledby="t-proc">
-      <div class="c cabeza"><h2 id="t-proc">En proceso</h2><span class="peq sec">Antes y durante la obra</span></div>
-      <figure class="c diptico" style="--s:6"><Foto src={d.proceso.antes.src} alt={d.proceso.antes.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">Antes · {d.proceso.antesFecha}</span></figure>
-      <figure class="c diptico" style="--s:6"><Foto src={d.proceso.durante.src} alt={d.proceso.durante.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">En obra · {d.proceso.duranteFecha}</span></figure>
+    <section class:list={['proceso grilla', { etapas: d.proceso.despues }]} aria-labelledby="t-proc">
+      <div class="c cabeza"><h2 id="t-proc">{d.proceso.despues ? 'Etapas' : 'En proceso'}</h2><span class="peq sec">{d.proceso.despues ? 'Antes, en obra y terminado' : 'Antes y durante la obra'}</span></div>
+      {[
+        [d.proceso.antes, `Antes · ${d.proceso.antesFecha}`],
+        [d.proceso.durante, `En obra · ${d.proceso.duranteFecha}`],
+        ...(d.proceso.despues ? [[d.proceso.despues, `Terminado · ${d.proceso.despuesFecha ?? ''}`]] : []),
+      ].map(([f, t]) => <figure class="c diptico" style={`--s:${d.proceso!.despues ? 4 : 6}`}><Foto src={f.src} alt={f.alt} sizes={`(min-width: 640px) ${d.proceso!.despues ? 33 : 50}vw, 100vw`} /><span class="rotulo">{t}</span></figure>)}
     </section>
   )}
 

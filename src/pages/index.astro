@@ -6,6 +6,7 @@ import Logo from '../components/Logo.astro';
 import Foto from '../components/Foto.astro';
 import Falta from '../components/Falta.astro';
 import Cierre from '../components/Cierre.astro';
+import Comparador from '../components/Comparador.astro';
 import { LOGO } from '../lib/logo';
 import { SITIO, num } from '../lib/sitio';
 import { obrasOrdenadas, urlObra, vtObra } from '../lib/obras';
@@ -13,6 +14,7 @@ const obras = await obrasOrdenadas();
 const destacada = obras.find((o) => o.data.destacada) ?? obras[0];
 const resto = obras.filter((o) => o !== destacada);
 const enProceso = obras.find((o) => o.data.proceso);
+const conComparador = obras.find((o) => o.data.comparador.length > 0);
 // Datos del estudio para Google. Solo lo confirmado: teléfono, mail y horario se suman cuando estén.
 const estudioLD = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'pm estudio',
@@ -51,7 +53,13 @@ const estudioLD = {
     ))}
   </section>
 
-  {enProceso?.data.proceso && (
+  {conComparador ? (
+    <section class="proceso comparadores grilla" aria-labelledby="t-proc">
+      <div class="c cabeza"><h2 id="t-proc">Antes y después</h2><a class="peq" href={urlObra(conComparador)}>{num(conComparador.data.orden)} · {conComparador.data.nombre} · {conComparador.data.tipo}</a></div>
+      <Comparador par={conComparador.data.comparador[0]} class="c" style="--s:12" />
+      <div class="c nota"><p class="peq sec">Desde el mismo punto. Deslice para comparar.</p><a class="peq subrayar" href={urlObra(conComparador)}>Ver la obra <span class="flecha">→</span></a></div>
+    </section>
+  ) : enProceso?.data.proceso && (
     <section class="proceso grilla" aria-labelledby="t-proc">
       <div class="c cabeza"><h2 id="t-proc">En proceso</h2><a class="peq" href={urlObra(enProceso)}>{num(enProceso.data.orden)} · {enProceso.data.nombre} · {enProceso.data.tipo}</a></div>
       <figure class="c diptico" style="--s:6"><Foto src={enProceso.data.proceso.antes.src} alt={enProceso.data.proceso.antes.alt} sizes="(min-width: 640px) 50vw, 100vw" /><span class="rotulo">Antes · {enProceso.data.proceso.antesFecha}</span></figure>

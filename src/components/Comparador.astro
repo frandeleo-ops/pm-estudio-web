@@ -1,0 +1,31 @@
+---
+import Foto from './Foto.astro';
+// Antes / después desde el mismo punto. Las dos fotos tienen que venir alineadas y del mismo tamaño.
+// Se arrastra con mouse o dedo en cualquier punto de la foto, y con las flechas del teclado.
+const { par, sizes = '100vw', class: cls, style: st = '' } = Astro.props;
+const ratio = `${par.antes.src.width}/${par.antes.src.height}`;
+---
+<figure class:list={['comp', cls]} style={`--x:50%;aspect-ratio:${ratio};${st}`}>
+  <div class="comp-capa"><Foto src={par.antes.src} alt={par.antes.alt} sizes={sizes} /></div>
+  <div class="comp-capa comp-despues"><Foto src={par.despues.src} alt={par.despues.alt} sizes={sizes} /></div>
+  <span class="comp-linea" aria-hidden="true"><span class="comp-tirador"></span></span>
+  <span class="comp-rot comp-rot-a" aria-hidden="true">Antes</span>
+  <span class="comp-rot comp-rot-d" aria-hidden="true">Después</span>
+  <input class="comp-control" type="range" min="0" max="100" value="50" step="1"
+    aria-label={`Comparar antes y después: ${par.titulo}`} aria-valuetext="Mitad antes, mitad después" />
+  <figcaption class="comp-pie peq sec">{par.titulo}</figcaption>
+</figure>
+<script>
+  // El valor es la posición de la línea: a la izquierda se ve el antes, a la derecha el después.
+  const texto = (v: number) => (v >= 98 ? 'Solo antes' : v <= 2 ? 'Solo después' : `${v} % antes, ${100 - v} % después`);
+  for (const f of document.querySelectorAll<HTMLElement>('.comp')) {
+    const r = f.querySelector<HTMLInputElement>('.comp-control')!;
+    const pintar = () => {
+      const v = Number(r.value);
+      f.style.setProperty('--x', `${v}%`);
+      r.setAttribute('aria-valuetext', texto(v));
+    };
+    r.addEventListener('input', pintar);
+    pintar();
+  }
+</script>
