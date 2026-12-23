@@ -10,6 +10,7 @@ materiales:
   - { k: Revestimiento, v: Piedra en tiras, tono arena }
   - { k: Estructura, v: Viga a la vista }
   - { k: A medida, v: Mueble de guardado y TV con luz integrada, botellero }
+  - { k: Iluminación, v: Colgantes de cartón, apliques y tiras de luz embutidas }
   - { k: Carpinterías, v: Ventanal corredizo de aluminio negro hacia el patio }
 fotoFecha: Diciembre 2026
 galeria:
@@ -18,6 +19,9 @@ galeria:
   - { src: ./casa-francisca/t02.jpg, alt: Muro completo de guardado con estantes, TV y la cocina al fondo, ancho: 8 }
   - { src: ./casa-francisca/t31.jpg, alt: Palmera en maceta frente a una puerta vidriada de madera, ancho: 6 }
   - { src: ./casa-francisca/t29.jpg, alt: Jarrón junto a una tira de luz cálida embutida en la madera, ancho: 6 }
+  - { src: ./casa-francisca/t25.jpg, alt: Living con sillones claros, lámparas colgantes de cartón y apliques sobre la pared, ancho: pleno, op: 50% 50% }
+  - { src: ./casa-francisca/t20.jpg, alt: Dos lámparas colgantes de cartón entre apliques de luz cálida, ancho: 6 }
+  - { src: ./casa-francisca/t27.jpg, alt: Jarrones sobre un estante de madera con una tira de luz debajo, ancho: 6 }
   - { src: ./casa-francisca/t11.jpg, alt: Patio con muro verde, piedra y el ventanal corredizo hacia la casa, ancho: pleno, op: 50% 50% }
 comparador:
   - titulo: Patio
