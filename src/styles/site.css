@@ -12,7 +12,7 @@
 }
 .pm .noche,.pm.noche{--pm-papel:#1D1C1A;--pm-cal:#272522;--pm-grafito:#F3EEE6;--pm-mina-texto:#A39B90;--pm-mina:#6E675E;--pm-nogal:#C99A72;--pm-guia:rgba(163,155,144,.18);background:var(--pm-papel);color:var(--pm-grafito)}
 .pm *,.pm *::before,.pm *::after{box-sizing:border-box}
-.pm img{display:block;max-width:100%}
+.pm img{display:block;max-width:100%;height:auto}
 .pm a{color:inherit;text-decoration:none}
 .pm h1,.pm h2,.pm h3,.pm p,.pm figure,.pm dl,.pm dd{margin:0}
 .pm :focus-visible{outline:2px solid var(--pm-nogal);outline-offset:3px;border-radius:2px}
