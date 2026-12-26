@@ -98,7 +98,7 @@ a:hover>.flecha,a:hover .flecha{transform:translateX(4px)}
 .tarjeta:hover img{transform:scale(1.025)}
 .tarjeta .pie{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding-top:12px;margin-top:0;border-top:1px solid transparent;transition:border-color 160ms}
 .tarjeta:hover .pie,.tarjeta:focus-visible .pie{border-top-color:var(--pm-nogal)}
-.tarjeta h3{font-size:15px;font-weight:500;letter-spacing:-.005em}
+.tarjeta h2{font-size:15px;font-weight:500;letter-spacing:-.005em}
 .estado{font-family:var(--pm-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-nogal);margin-left:10px}
 .obra{padding-top:24px}
 

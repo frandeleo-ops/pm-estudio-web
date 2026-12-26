@@ -27,7 +27,7 @@ html,body{margin:0;background:#FFFFFF}
 .indice .tarjeta{grid-column:span var(--s,6);margin-top:var(--d,0)}
 .indice .tarjeta[hidden]{display:none}
 .tarjeta .pie{grid-template-columns:auto 1fr auto}
-.tarjeta h3{font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+.tarjeta h2{font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 .tarjeta .estado{font-family:var(--pm-sans);color:inherit;opacity:.62}
 
 /* Estudio y contacto */
@@ -64,7 +64,7 @@ html,body{margin:0;background:#FFFFFF}
 .manifiesto h1,.cierre h2{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6cqw,40px);line-height:1.15;letter-spacing:-.005em;text-transform:none;font-weight:400}
 .manifiesto h1{max-width:22em;margin-inline:auto}
 .ficha-titulo h1{font-family:"Bodoni Moda",serif;font-size:clamp(28px,3.2cqw,52px);line-height:1;letter-spacing:-.01em;text-transform:none;margin-top:6px}
-.vecino b,.tarjeta h3{font-family:"Bodoni Moda",serif;font-size:20px;letter-spacing:0;text-transform:none;font-weight:400}
+.vecino b,.tarjeta h2{font-family:"Bodoni Moda",serif;font-size:20px;letter-spacing:0;text-transform:none;font-weight:400}
 .titulo-pag{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6cqw,40px);letter-spacing:-.005em;text-transform:none;line-height:1.1}
 /* Línea de avance: 1 px arriba, avanza con la página; blanca sobre foto, grafito sobre blanco */
 #avance{position:fixed;left:0;top:0;height:1px;width:100%;transform-origin:left;transform:scaleX(var(--a,0));background:currentColor;color:var(--pm-grafito);z-index:31;pointer-events:none}
@@ -113,3 +113,30 @@ html,body{margin:0;background:#FFFFFF}
 @container sitio (max-width:639px){.pm .comparadores .comp{grid-column:1/-1}.pm .comp-tirador{width:38px;height:38px;margin:-19px 0 0 -19px}}
 /* Etapas: antes, en obra, terminado */
 .pm .etapas .diptico img{aspect-ratio:4/5}
+
+/* Modo borrador: los huecos de contenido solo se ven con ?borrador */
+html:not(.borrador) .falta,html:not(.borrador) .vacio{display:none}
+html.borrador body::after{content:'Borrador';position:fixed;left:12px;bottom:12px;z-index:99;padding:4px 8px;font:11px/1 var(--pm-sans,sans-serif);letter-spacing:.08em;text-transform:uppercase;background:#1f1f1f;color:#fff;pointer-events:none}
+
+/* Inicio: obra de diseño a medida en una fila de dos fotos */
+.fila-dos{padding-block:var(--pm-medianil,24px);row-gap:14px}
+.fila-dos .pie{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:baseline}
+.fila-dos h3{font-family:"Bodoni Moda",serif;font-size:20px;font-weight:400}
+.fila-dos h3 a{color:inherit;text-decoration:none}
+@container sitio (max-width:639px){.pm .fila-dos{column-gap:8px}.pm .fila-dos .tarjeta{grid-column:span 2}.pm .fila-dos .pie{grid-column:1/-1;grid-template-columns:auto auto 1fr}.pm .fila-dos .pie>a.peq{display:none}.pm .fila-dos h3{font-size:20px}}
+
+/* Texto corrido a 15 px para leer cómodo; rótulos y navegación siguen en 11 a 13 px */
+.pm .manifiesto .bajada,.pm .relato p,.pm .texto-corrido p,.pm .cierre p,.pm .contacto-texto p,.pm .servicios-detalle dd,.pm .bajada-obra+.c p{font-size:15px;line-height:1.6;font-weight:400;max-width:34em}
+.pm .manifiesto .bajada{margin-inline:auto}
+/* Etapas más compactas: una fila apaisada */
+.pm .etapas .diptico img{aspect-ratio:4/3}
+
+/* Celular: velo suave detrás del logo de portada para que se lea la bajada; estado "En obra" con más contraste */
+.pm .sobre-foto .estado{opacity:1;padding:3px 6px 2px;background:rgba(255,255,255,.92);color:#1f1f1f;text-shadow:none;font-size:10px;line-height:1;vertical-align:middle;margin-left:10px}
+@container sitio (max-width:639px){
+  .entrada-logo::before{content:"";position:absolute;inset:-40px -20px -40px calc(-1 * var(--pm-margen));background:radial-gradient(ellipse at 30% 50%,rgba(20,18,16,.34),rgba(20,18,16,0) 70%);z-index:-1;pointer-events:none}
+  .entrada-logo{filter:drop-shadow(0 0 10px rgba(0,0,0,.25))}
+}
+
+.cab-obra h2 a{color:inherit;text-decoration:none;display:inline-flex;gap:14px;align-items:baseline}
+.cab-obra .nombre{font-family:"Bodoni Moda",serif;font-size:clamp(20px,2cqw,28px);letter-spacing:0;text-transform:none;font-weight:400}

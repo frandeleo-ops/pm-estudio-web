@@ -16,6 +16,11 @@ const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : und
 <!doctype html>
 <html lang="es">
 <head>
+  <script is:inline>
+    // Modo borrador: con ?borrador se ven los [FALTA] (queda activo en la pestaña; ?borrador=0 lo apaga).
+    try { const q = new URLSearchParams(location.search); if (q.has('borrador')) sessionStorage.setItem('pm-borrador', q.get('borrador') === '0' ? '' : '1');
+      if (sessionStorage.getItem('pm-borrador')) document.documentElement.classList.add('borrador'); } catch (e) {}
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{t}</title>

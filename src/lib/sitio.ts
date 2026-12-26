@@ -24,4 +24,10 @@ export const SITIO = {
 export const waLink = (texto: string) =>
   SITIO.whatsapp ? `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(texto)}` : null;
 
+// Canal de contacto: WhatsApp si ya está el número; si no, mensaje directo por Instagram.
+export const canal = (texto: string) =>
+  waLink(texto)
+    ? { nombre: 'WhatsApp', href: waLink(texto)! }
+    : { nombre: 'Instagram', href: `https://ig.me/m/${SITIO.instagram}` };
+
 export const num = (n: number) => String(n).padStart(2, '0');

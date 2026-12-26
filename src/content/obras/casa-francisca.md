@@ -22,19 +22,18 @@ galeria:
   - { src: ./casa-francisca/t24.jpg, alt: Living con sillones, mesa ratona de madera y lámparas colgantes de cartón, ancho: 4 }
   - { src: ./casa-francisca/t20.jpg, alt: Dos lámparas colgantes de cartón entre apliques de luz cálida, ancho: 4 }
   - { src: ./casa-francisca/t27.jpg, alt: Jarrones sobre un estante de madera con una tira de luz debajo, ancho: 4 }
-  - { src: ./casa-francisca/t11.jpg, alt: Patio con muro verde, piedra y el ventanal corredizo hacia la casa, ancho: pleno, op: 50% 50% }
 comparador:
   - titulo: Patio
     antes: { src: ./casa-francisca/comp-patio-antes.jpg, alt: Patio antes de la reforma, con portón de madera de garaje }
     despues: { src: ./casa-francisca/comp-patio-despues.jpg, alt: Patio después de la reforma, con ventanal corredizo de aluminio negro }
+  - titulo: Fachada al patio
+    ancho: 8
+    antes: { src: ./casa-francisca/comp-patio-amplio-antes.jpg, alt: Fachada al patio antes, con el portón de garaje de madera y el cantero bajo }
+    despues: { src: ./casa-francisca/comp-patio-amplio-despues.jpg, alt: Fachada al patio después, con el ventanal corredizo y el cantero de piedras y plantas }
   - titulo: Entrada
     ancho: 4
     antes: { src: ./casa-francisca/comp-entrada-antes.jpg, alt: Entrada antes, con puerta de madera abierta hacia un pasillo de paredes rojas }
     despues: { src: ./casa-francisca/comp-entrada-despues.jpg, alt: Entrada después, con ventanal corredizo negro y el interior claro al fondo }
-  - titulo: Comedor
-    ancho: 8
-    antes: { src: ./casa-francisca/comp-comedor-antes.jpg, alt: Comedor antes, con piso cerámico rojizo, puertas de madera y bar }
-    despues: { src: ./casa-francisca/comp-comedor-despues.jpg, alt: Comedor después, con piso claro y el muro de guardado al fondo }
 proceso:
   antes: { src: ./casa-francisca/08.jpg, alt: Estado previo con paredes rojas, piso cerámico y sillón de cuero }
   antesFecha: Sep 2026

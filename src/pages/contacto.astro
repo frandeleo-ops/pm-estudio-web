@@ -2,21 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Falta from '../components/Falta.astro';
 import Pie from '../components/Pie.astro';
-import { SITIO, waLink } from '../lib/sitio';
-const wa = waLink('Hola, les escribo desde la web.');
+import { SITIO, canal } from '../lib/sitio';
+const c = canal('Hola, les escribo desde la web.');
 ---
 <Base titulo="Contacto" activo="Contacto" descripcion="Contacto de pm estudio, Avellaneda 2772, Mar del Plata. Consultas por WhatsApp.">
   <section class="grilla con-barra relato">
     <h1 class="c titulo-pag" style="--s:2">Contacto</h1>
     <div class="ini texto-corrido" style="--i:3;--s:5">
-      <p>Cuéntenos qué espacio quiere transformar y qué necesita. Respondemos por WhatsApp. <Falta t="tiempo de respuesta, si quieren comprometerlo" /></p>
-      <p style="margin-top:28px">{wa ? <a class="boton" href={wa} rel="noopener">Escribir por WhatsApp <span class="flecha">→</span></a> : <span class="boton" aria-disabled="true">Escribir por WhatsApp <Falta t="número" /></span>}</p>
+      <p>Cuéntenos qué espacio quiere transformar y qué necesita. Respondemos por {c.nombre}. <Falta t="tiempo de respuesta, si quieren comprometerlo" /></p>
+      <p style="margin-top:28px"><a class="boton" href={c.href} rel="noopener">Escribir por {c.nombre} <span class="flecha">→</span></a>{c.nombre !== 'WhatsApp' && <> <Falta t="número de WhatsApp" /></>}</p>
     </div>
     <dl class="ini lista-datos" style="--i:3;--s:10;margin-top:72px">
       <div><dt>Estudio</dt><dd>{SITIO.direccion}, {SITIO.ciudad}</dd></div>
-      <div><dt>Horario</dt><dd><Falta /></dd></div>
-      <div><dt>WhatsApp</dt><dd>{SITIO.whatsapp ?? <Falta />}</dd></div>
-      <div><dt>Mail</dt><dd>{SITIO.mail ? <a href={`mailto:${SITIO.mail}`}>{SITIO.mail}</a> : <Falta />}</dd></div>
+      <div class="vacio"><dt>Horario</dt><dd><Falta /></dd></div>
+      <div class:list={[{ vacio: !SITIO.whatsapp }]}><dt>WhatsApp</dt><dd>{SITIO.whatsapp ?? <Falta />}</dd></div>
+      <div class:list={[{ vacio: !SITIO.mail }]}><dt>Mail</dt><dd>{SITIO.mail ? <a href={`mailto:${SITIO.mail}`}>{SITIO.mail}</a> : <Falta />}</dd></div>
       <div><dt>Instagram</dt><dd><a href={`https://www.instagram.com/${SITIO.instagram}/`} rel="noopener">@{SITIO.instagram}</a></dd></div>
     </dl>
   </section>

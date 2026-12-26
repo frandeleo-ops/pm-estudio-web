@@ -6,8 +6,13 @@ import { num } from '../../lib/sitio';
 import { obrasOrdenadas, urlObra, vtObra } from '../../lib/obras';
 const obras = await obrasOrdenadas();
 const tipos = [...new Set(obras.map((o) => o.data.tipo))];
-// La tarjeta toma el tamaño de la obra: obra grande 7 columnas, pieza o espacio chico 5. Se desfasan en vertical.
-const tam = (t: string) => (t === 'Diseño a medida' || t === 'Reforma' ? 5 : 7);
+// La primera obra va a lo ancho; el resto en filas de dos (7 + 5, luego 5 + 7) con la segunda desfasada en vertical.
+// Si sobra una sola al final, también va a lo ancho, así no queda un hueco.
+const tam = (i: number, n: number) => {
+  if (i === 0 || (i === n - 1 && (n - 1) % 2 === 1)) return 12;
+  const k = i - 1; return (Math.floor(k / 2) % 2 === 0) === (k % 2 === 0) ? 7 : 5;
+};
+const prop = (s: number) => (s === 12 ? '21/9' : s === 7 ? '4/3' : '4/5');
 ---
 <Base titulo="Proyectos" activo="Proyectos" descripcion="Obras de pm estudio en Mar del Plata: reformas, interiorismo, diseño a medida y arquitectura.">
   <section class="grilla con-barra">
@@ -19,9 +24,9 @@ const tam = (t: string) => (t === 'Diseño a medida' || t === 'Reforma' ? 5 : 7)
   </section>
   <section class="grilla indice" aria-label="Obras">
     {obras.map((o, i) => (
-      <a class="tarjeta" href={urlObra(o)} data-tipo={o.data.tipo} style={`--s:${tam(o.data.tipo)};--d:${i % 2 ? '96px' : '0'};--r:${tam(o.data.tipo) === 7 ? '4/3' : '4/5'};--op:${o.data.portada.op}`}>
-        <figure><Foto src={o.data.portada.src} alt={o.data.portada.alt} sizes="(min-width: 640px) 58vw, 100vw" vt={vtObra(o)} prioridad={i < 2} /></figure>
-        <div class="pie"><span class="dato tenue">{num(o.data.orden)}</span><h3>{o.data.nombre}{o.data.estado === 'En obra' && <span class="estado">En obra</span>}</h3><span class="peq tenue">{o.data.tipo}</span></div>
+      <a class="tarjeta" href={urlObra(o)} data-tipo={o.data.tipo} style={`--s:${tam(i, obras.length)};--d:${tam(i, obras.length) < 12 && i % 2 === 0 ? '96px' : '0'};--r:${prop(tam(i, obras.length))};--op:${o.data.portada.op}`}>
+        <figure><Foto src={o.data.portada.src} alt={o.data.portada.alt} sizes={tam(i, obras.length) === 12 ? "100vw" : "(min-width: 640px) 58vw, 100vw"} vt={vtObra(o)} prioridad={i < 2} /></figure>
+        <div class="pie"><span class="dato tenue">{num(o.data.orden)}</span><h2>{o.data.nombre}{o.data.estado === 'En obra' && <span class="estado">En obra</span>}</h2><span class="peq tenue">{o.data.tipo}</span></div>
       </a>
     ))}
   </section>

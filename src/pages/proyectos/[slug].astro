@@ -57,15 +57,15 @@ const [tipoTxt, cierreTxt] = CIERRES[d.tipo] ?? ['¿Tiene un proyecto en mente?'
     </Pleno>
     {d.bajada && <p class="c bajada-obra">{d.bajada}</p>}
     <div class="c"><dl class="tecnica">
-      <div><dt class="etiqueta">Barrio</dt><dd>{d.barrio ? <>{d.barrio}{!d.barrioConfirmado && <> <span class="falta">[a confirmar]</span></>}</> : <Falta />}</dd></div>
-      <div><dt class="etiqueta">Año</dt><dd>{d.anio ?? <Falta />}</dd></div>
-      <div><dt class="etiqueta">Superficie</dt><dd>{d.superficie ? `${d.superficie} m²` : <><Falta /> m²</>}</dd></div>
+      <div class:list={[{ vacio: !d.barrio }]}><dt class="etiqueta">Barrio</dt><dd>{d.barrio ? <>{d.barrio}{!d.barrioConfirmado && <> <span class="falta">[a confirmar]</span></>}</> : <Falta />}</dd></div>
+      <div class:list={[{ vacio: !d.anio }]}><dt class="etiqueta">Año</dt><dd>{d.anio ?? <Falta />}</dd></div>
+      <div class:list={[{ vacio: !d.superficie }]}><dt class="etiqueta">Superficie</dt><dd>{d.superficie ? `${d.superficie} m²` : <><Falta /> m²</>}</dd></div>
       <div><dt class="etiqueta">Tipo</dt><dd>{d.tipo}</dd></div>
       <div><dt class="etiqueta">Estado</dt><dd>{d.estado}</dd></div>
     </dl></div>
   </section>
 
-  <section class="relato grilla">
+  <section class:list={['relato grilla', { vacio: !d.encargo && !d.propuesta }]}>
     <h2 class="c" style="--s:2">El encargo</h2>
     <p class="ini" style="--i:3;--s:4">{d.encargo ?? <Falta t="dos o tres frases del estudio sobre el punto de partida y qué había que resolver" />}</p>
     <h2 class="ini" style="--i:8;--s:1">La propuesta</h2>
@@ -101,7 +101,7 @@ const [tipoTxt, cierreTxt] = CIERRES[d.tipo] ?? ['¿Tiene un proyecto en mente?'
   {d.materiales.length > 0 && (
     <section class="materiales grilla">
       <div class="c cabeza" style="margin-bottom:8px"><h2>Materiales</h2>{d.materialesAConfirmar && <span class="peq sec">Leídos de las fotos, a confirmar con el estudio</span>}</div>
-      <dl class="c">{d.materiales.map((m) => <div><dt class="etiqueta">{m.k}</dt><dd>{m.v ?? <Falta />}</dd></div>)}</dl>
+      <dl class="c">{d.materiales.map((m) => <div class:list={[{ vacio: !m.v }]}><dt class="etiqueta">{m.k}</dt><dd>{m.v ?? <Falta />}</dd></div>)}</dl>
     </section>
   )}
 

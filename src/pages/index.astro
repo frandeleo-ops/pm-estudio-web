@@ -44,7 +44,16 @@ const estudioLD = {
 
   <section class="obra" aria-labelledby="t-obra">
     <div class="grilla"><div class="c cabeza"><h2 id="t-obra">Obra <span class="dato tenue">{num(obras.length)}</span></h2><a class="subrayar" href="/proyectos/">Ver todos</a></div></div>
-    {resto.map((o) => (
+    {resto.filter((o) => o !== conComparador).map((o) => o.data.tipo === 'Diseño a medida' && o.data.galeria[2] ? (
+      <article class="panel fila-dos grilla">
+        {[o.data.portada, o.data.galeria[2]].map((f, j) => (
+          <a class="c m2 tarjeta" href={urlObra(o)} style="--s:6;--r:4/5" tabindex={j ? -1 : undefined} aria-hidden={j ? 'true' : undefined}>
+            <figure><Foto src={f.src} alt={j ? '' : f.alt} sizes="(min-width: 640px) 50vw, 100vw" vt={j ? undefined : vtObra(o)} /></figure>
+          </a>
+        ))}
+        <div class="c pie"><span class="dato tenue">{num(o.data.orden)}</span><h3><a href={urlObra(o)}>{o.data.nombre}</a></h3><span class="peq tenue">{o.data.tipo}</span><a class="peq subrayar" href={urlObra(o)} tabindex="-1" aria-hidden="true">Ver el proyecto</a></div>
+      </article>
+    ) : (
       <article class="panel">
         <Pleno foto={o.data.portada} vt={vtObra(o)}>
           <Rotulo n={num(o.data.orden)} nombre={o.data.nombre} tipo={o.data.tipo} estado={o.data.estado} href={urlObra(o)} />
@@ -55,7 +64,7 @@ const estudioLD = {
 
   {conComparador ? (
     <section class="proceso comparadores grilla" aria-labelledby="t-proc">
-      <div class="c cabeza"><h2 id="t-proc">Antes y después</h2><a class="peq" href={urlObra(conComparador)}>{num(conComparador.data.orden)} · {conComparador.data.nombre} · {conComparador.data.tipo}</a></div>
+      <div class="c cabeza cab-obra"><h2 id="t-proc"><a href={urlObra(conComparador)}><span class="dato tenue">{num(conComparador.data.orden)}</span> <span class="nombre">{conComparador.data.nombre}</span></a></h2><span class="peq">Antes y después · {conComparador.data.tipo}</span></div>
       <Comparador par={conComparador.data.comparador[0]} class="c" style="--s:12" />
       <div class="c nota"><p class="peq sec">Desde el mismo punto. Deslice para comparar.</p><a class="peq subrayar" href={urlObra(conComparador)}>Ver la obra <span class="flecha">→</span></a></div>
     </section>
@@ -71,7 +80,7 @@ const estudioLD = {
   <section class="banda grilla" aria-labelledby="t-est">
     <div class="linea"></div>
     <h2 id="t-est" class="c peq sec" style="--s:3">Estudio</h2>
-    <div class="ini" style="--i:4;--s:7"><p class="sub">Mabis Paredes y Francisca Mazzuchi, arquitectas.</p><p class="sub"><Falta t="trayectoria: años de trabajo juntas o formación" /></p></div>
+    <div class="ini" style="--i:4;--s:7"><p class="sub">Mabis Paredes y Francisca Mazzuchi, arquitectas.</p><p class="sub vacio"><Falta t="trayectoria: años de trabajo juntas o formación" /></p></div>
     <a class="ini peq subrayar" href="/estudio/" style="--i:11;--s:2;justify-self:end;align-self:start">Conocer el estudio <span class="flecha">→</span></a>
   </section>
 

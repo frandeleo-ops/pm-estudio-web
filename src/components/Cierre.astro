@@ -1,16 +1,16 @@
 ---
 import Pie from './Pie.astro';
 import Falta from './Falta.astro';
-import { waLink } from '../lib/sitio';
-const { titulo = '¿Tiene un proyecto en mente?', texto = 'Escríbanos por WhatsApp o visítenos en Avellaneda 2772, Mar del Plata.', boton = 'Escribir por WhatsApp', mensaje = 'Hola, les escribo desde la web.' } = Astro.props;
-const wa = waLink(mensaje);
+import { canal } from '../lib/sitio';
+const c = canal(Astro.props.mensaje ?? 'Hola, les escribo desde la web.');
+const { titulo = '¿Tiene un proyecto en mente?', texto = `Escríbanos por ${c.nombre} o visítenos en Avellaneda 2772, Mar del Plata.`, boton = `Escribir por ${c.nombre}` } = Astro.props;
 ---
 <section class="cierre"><div class="grilla">
   <h2 class="c" style="--s:7">{titulo}</h2>
   <div class="ini" style="--i:9;--s:4;display:flex;flex-direction:column;gap:28px;align-self:end">
     <p>{texto}</p>
-    {wa ? <a class="boton" href={wa} rel="noopener" style="align-self:start">{boton} <span class="flecha">→</span></a>
-        : <span class="boton" aria-disabled="true" style="align-self:start">{boton} <Falta t="número" /></span>}
+    <a class="boton" href={c.href} rel="noopener" style="align-self:start">{boton.replace('WhatsApp', c.nombre)} <span class="flecha">→</span></a>
+    {c.nombre !== 'WhatsApp' && <Falta t="número de WhatsApp" />}
   </div></div>
   <Pie />
 </section>
